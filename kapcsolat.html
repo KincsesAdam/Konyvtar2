@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,20 +8,22 @@
     <link rel="stylesheet" href="css/style.css">
     <title>Főoldal – BookVerse</title>
 </head>
+
 <body>
     <header>
         <nav class="navbar navbar-expand-md border-bottom sticky-top bg-body">
             <div class="container">
-                <a class="navbar-brand logo" href="index.html"> anyadoldala</a>
+                <a class="navbar-brand logo" href="index.html">Online Könyvtár</a>
                 <div class="d-flex gap-2 order-md-last">
                 </div>
                 <div class="collapse navbar-collapse" id="nv">
                     <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">főoldal</a></li>
-                    <li class="nav-item"><a class="nav-link" href="kereses.html">keresés</a></li>
-                    <li class="nav-item"><a class="nav-link" href="szerzok.html">Szerzők</a></li>
-                    <li class="nav-item"><a class="nav-link" href="kivasaglista.html">Saját könyvtár</a></li>
-                    <li class="nav-item"><a class="nav-link active fw-bold" aria-current="page" href="kapcsolat.html">Kapcsolat</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html">Főoldal</a></li>
+                        <li class="nav-item"><a class="nav-link" href="kereses.html">Keresés</a></li>
+                        <li class="nav-item"><a class="nav-link" href="szerzok.html">Szerzők</a></li>
+                        <li class="nav-item"><a class="nav-link" href="kivasaglista.html">Saját könyvtár</a></li>
+                        <li class="nav-item"><a class="nav-link active fw-bold" aria-current="page"
+                                href="kapcsolat.html">Kapcsolat</a></li>
                     </ul>
                 </div>
             </div>
@@ -29,9 +32,30 @@
 
 
     <main>
-    <h1>mefgkefgkegkg</h1>
+        <h2 class="text-center">Kapcsolat felvétel velünk
+        </h2>
+        <section>
+            <div class="container">
+                <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label">Email address</label>
+                    <input type="email" class="form-control" placeholder="Emailed" id="exampleFormControlInput1">
+                </div>
+                <select class="form-select" aria-label="Default select example">
+                     <label for="exampleFormControlInput1" class="form-label">Témák:</label>
+                     <option value="">Témák</option>
+                    <option value="1">Könyv lefoglalás</option>
+                    <option value="2">Könyv ajánlás</option>
+                    <option value="3">Könyv leadása</option>
+                </select>
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1" class="form-label">Üzenet</label>
+                    <textarea class="form-control" placeholder="Ide írd a kívánt üzenetedet felénk:" id="exampleFormControlTextarea1" rows="3"></textarea>
+                </div>
+            </div>
+        </section>
     </main>
     <footer></footer>
 
 </body>
+
 </html>
