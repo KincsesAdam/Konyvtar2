@@ -1,145 +1,159 @@
-const API_URL = "https://reeldev.hu/api/6b127f0677c5f292068005/kedvencKonyv";
-
-const writers = [
-    "J. K. Rowling",
-    "Stephen King",
-    "Agatha Christie",
-    "J.R.R. Tolkien",
-    "George Orwell"
-];
+var writers = ["J. K. Rowling", "Stephen King", "Agatha Christie", "J.R.R. Tolkien", "George Orwell"];
+var allBooks = {};
 
 
-const allBooks = {};
+if (performance.getEntriesByType("navigation")[0].type == "reload" && sessionStorage.getItem("session")) {
+    deleteFavourites(sessionStorage.getItem("session"));
+    sessionStorage.removeItem("session");
+}
+var session = sessionStorage.getItem("session") || String(Date.now());
+sessionStorage.setItem("session", session);
 
-async function getBooks(writer) {
+async function deleteFavourites(oldSession) {
     try {
-        const response = await fetch("https://openlibrary.org/search.json?author=" + encodeURIComponent(writer) + "&limit=30&fields=key,title,author_name,first_publish_year,cover_i");
-        const data = await response.json();
-        const books = [];
-        const titles = [];
+        var response = await fetch("https://reeldev.hu/api/6b127f0677c5f292068005/kedvencKonyv");
+        var data = await response.json();
 
-        for (let i = 0; i < data.docs.length; i++) {
-            const doc = data.docs[i];
-            const title = doc.title.toLowerCase();
-
-            if (doc.cover_i && doc.author_name && doc.author_name.includes(writer) && !titles.includes(title)) {
-                titles.push(title);
-                books.push(doc);
-            }
-            if (books.length == 4) {
-                break;
+        for (let i = 0; i < data.length; i++) {
+            if (data[i].session == oldSession) {
+                var id = data[i]._id || data[i].id;
+                var result = await fetch("https://reeldev.hu/api/6b127f0677c5f292068005/kedvencKonyv/" + id, {
+                    method: "DELETE"
+                });
+                if (!result.ok) {
+                    console.log("Sikertelen törlés: " + result.status);
+                }
             }
         }
-        return books;
     } catch (error) {
-        alert(error);
-        return [];
+        console.log(error);
     }
 }
 
-
-function createCard(book, withButton) {
-    const button = withButton
-        ? `<p class="text-center">
-                <button type="button" class="btn btn-info fav-btn" data-key="${book.key}">Kedvencekhez hozzáadás</button>
-           </p>`
-        : "";
-
+function createCard(book, button) {
     return `
-        <div class="col">
-            <div class="card h-100">
-                <img src="https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg" class="card-img-top" alt="${book.title}" title="${book.title}">
-                <div class="card-body text-center">
-                    <h3 class="card-title fs-5">${book.title}</h3>
-                    <p class="card-text">
-                        <strong>Író: ${book.author_name[0]}</strong><br>
-                        <strong>Első kiadás: ${book.first_publish_year}</strong><br>
-                    </p>
-                    <p class="text-center">
-                        <a href="https://openlibrary.org${book.key}" target="_blank" class="btn btn-success">Részletek</a>
-                    </p>
-                    ${button}
-                </div>
+    <div class="col">
+        <div class="card h-100">
+            <img src="https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg" class="card-img-top" alt="${book.title}" title="${book.title}">
+            <div class="card-body text-center">
+                <h3 class="card-title fs-5">${book.title}</h3>
+                <p class="card-text">
+                    <strong>Író: ${book.author_name[0]}</strong><br>
+                    <strong>Első kiadás: ${book.first_publish_year}</strong><br>
+                </p>
+                <p class="text-center">
+                    <a href="https://openlibrary.org${book.key}" target="_blank" class="btn btn-success">Részletek</a>
+                </p>
+                ${button}
             </div>
-        </div>`;
+        </div>
+    </div>`;
 }
 
-async function showBooks() {
+function favButton(key) {
+    return `<button type="button" class="btn btn-info" onclick="save('${key}')">Kedvencekhez hozzáadás</button>`;
+}
+
+async function getBooks() {
     try {
         for (let w = 0; w < writers.length; w++) {
-            const books = await getBooks(writers[w]);
-            let cards = "";
+            var response = await fetch("https://openlibrary.org/search.json?author=" + encodeURIComponent(writers[w]) + "&limit=30&fields=key,title,author_name,first_publish_year,cover_i");
+            var data = await response.json();
+            var cards = "";
+            var titles = [];
 
-            for (let i = 0; i < books.length; i++) {
-                const book = books[i];
-                allBooks[book.key] = book;
-                cards += createCard(book, true);
+            for (let i = 0; i < data.docs.length && titles.length < 4; i++) {
+                const book = data.docs[i];
+                if (book.cover_i && book.author_name && book.author_name.includes(writers[w]) && !titles.includes(book.title.toLowerCase())) {
+                    titles.push(book.title.toLowerCase());
+                    allBooks[book.key] = book;
+                    cards += createCard(book, favButton(book.key));
+                }
             }
 
             document.querySelector(".authors").innerHTML += `
-                <section class="mb-5">
-                    <h2 class="text-center mb-4">${writers[w]}</h2>
-                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">${cards}</div>
-                </section>`;
+            <section class="mb-5">
+                <h2 class="text-center mb-4">${writers[w]}</h2>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">${cards}</div>
+            </section>`;
         }
     } catch (error) {
         alert(error);
     }
 }
 
-async function save(book) {
+async function save(key) {
     try {
-        const response = await fetch(API_URL, {
+        var response = await fetch("https://reeldev.hu/api/6b127f0677c5f292068005/kedvencKonyv", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-type": "application/json"
+            },
             body: JSON.stringify({
-                author_name: book.author_name[0],
-                book: book
+                "session": session,
+                "book": allBooks[key]
             })
         });
-
-        if (response.ok) {
+        var data = await response.json();
+        if (data["message"] == "Data create") {
             alert("Sikeres mentés!");
-            if (document.querySelector(".favorites")) {
-                getFavorites();
-            }
         } else {
-            alert("Sikertelen mentés: " + response.status);
+            alert("Sikertelen mentés!");
         }
     } catch (error) {
         alert(error);
     }
 }
 
-async function getFavorites() {
+async function getFavourites() {
     try {
-        const response = await fetch(API_URL);
-        const data = await response.json();
-        console.log(data);
-
-        const favorites = document.querySelector(".favorites");
-        favorites.innerHTML = "";
+        var response = await fetch("https://reeldev.hu/api/6b127f0677c5f292068005/kedvencKonyv");
+        var data = await response.json();
+        var cards = "";
 
         for (let i = 0; i < data.length; i++) {
-            const book = data[i].book;
-            if (!book) continue;
-            favorites.innerHTML += createCard(book, false);
+            if (data[i].session == session && data[i].book) {
+                cards += createCard(data[i].book, "");
+            }
         }
+        document.querySelector(".favorites").innerHTML = cards;
     } catch (error) {
         alert(error);
     }
 }
 
-document.addEventListener("click", function (e) {
-    const button = e.target.closest(".fav-btn");
-    if (button) {
-        save(allBooks[button.dataset.key]);
+async function searchBooks() {
+    try {
+        var type = document.querySelector("#searchType").value;
+        var text = document.querySelector("#searchInput").value;
+        document.querySelector("#searchStatus").innerHTML = "Keresés folyamatban...";
+        document.querySelector("#results").innerHTML = "";
+
+        var response = await fetch("https://openlibrary.org/search.json?" + type + "=" + encodeURIComponent(text) + "&limit=24&fields=key,title,author_name,first_publish_year,cover_i");
+        if (!response.ok) {
+            throw "Open Library hiba: " + response.status;
+        }
+        var data = await response.json();
+        var count = 0;
+
+        for (let i = 0; i < data.docs.length; i++) {
+            const book = data.docs[i];
+            if (book.cover_i && book.author_name) {
+                allBooks[book.key] = book;
+                document.querySelector("#results").innerHTML += createCard(book, favButton(book.key));
+                count++;
+            }
+        }
+        document.querySelector("#searchStatus").innerHTML = count + " találat";
+    } catch (error) {
+        document.querySelector("#searchStatus").innerHTML = "";
+        alert(error);
     }
-});
+}
 
 if (document.querySelector(".authors")) {
-    showBooks();
+    getBooks();
 }
 if (document.querySelector(".favorites")) {
-    getFavorites();
+    getFavourites();
 }
