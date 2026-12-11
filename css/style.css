@@ -9,8 +9,37 @@ body{
 }
 
 
-.search-wrapper {
-    max-width: 500px;
-    width: 100%;
-    
+body {
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
 }
+
+main { flex: 1; }
+
+h1, h2 { font-weight: 700; color: var(--fo-sotet); }
+
+
+
+
+.card {
+    border-color: var(--keret);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-img-top {
+    height: 320px;
+    object-fit: contain;
+    background-color: #eceeed;
+    padding: 12px;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+
