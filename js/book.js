@@ -13,15 +13,15 @@ class Book {
         this.#coverId = data.cover_i;
     }
 
-    get key() {
+    getKey() {
         return this.#key;
     }
 
-    get title() {
+    getTitle() {
         return this.#title;
     }
 
-    #coverUrl() {
+    coverUrl() {
         return `https://covers.openlibrary.org/b/id/${this.#coverId}-L.jpg`;
     }
 
@@ -29,7 +29,7 @@ class Book {
         return `
         <div class="col">
             <div class="card h-100">
-                <img src="${this.#coverUrl()}" class="card-img-top" alt="${this.#title}" title="${this.#title}">
+                <img src="${this.coverUrl()}" class="card-img-top" alt="${this.#title}" title="${this.#title}">
                 <div class="card-body text-center">
                     <h3 class="card-title fs-5">${this.#title}</h3>
                     <p class="card-text">
@@ -46,6 +46,3 @@ class Book {
     }
 }
 
-if (typeof module !== "undefined") {
-    module.exports = Book;
-}

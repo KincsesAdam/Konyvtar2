@@ -93,12 +93,8 @@ async function save(key) {
                 "book": allBooks[key]
             })
         });
-        var data = await response.json();
-        if (data["message"] == "Data create") {
-            alert("Sikertelen mentés!");
-        } else {
-            alert("Sikeres mentés!");
-        }
+        bootstrap.Modal.getOrCreateInstance("#kedvencModal").show();
+        
     } catch (error) {
         alert(error);
     }
