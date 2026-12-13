@@ -2,6 +2,8 @@ var writers = ["J. K. Rowling", "Stephen King", "Agatha Christie", "J.R.R. Tolki
 var allBooks = {};
 var modalElem = document.querySelector("#kedvencModal");
 var Konyvtarmodal = modalElem && new bootstrap.Modal(modalElem);
+var kapcsolatElem = document.querySelector("#Kapcsolatmodal");
+var Kapcsolatmodal = kapcsolatElem && new bootstrap.Modal(kapcsolatElem);
 
 if (performance.getEntriesByType("navigation")[0].type == "reload" && sessionStorage.getItem("session")) {
     deleteFavourites(sessionStorage.getItem("session"));
@@ -52,7 +54,7 @@ function createCard(book, button) {
 }
 
 function favButton(key) {
-    return `<button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#kedvencModal" onclick="save('${key}')">Kedvencekhez hozzáadás</button>`;
+    return `<button type="button" class="btn btn-info" onclick="save('${key}')">Kedvencekhez hozzáadás</button>`;
 }
 
 async function getBooks() {
@@ -183,6 +185,14 @@ async function getAuthors() {
         alert(error);
     }
 }
+
+document.querySelectorAll("#contactForm, #ratingForm").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        Kapcsolatmodal.show();
+        form.reset();
+    });
+});
 
 if (document.querySelector(".authorCards")) {
     getAuthors();
