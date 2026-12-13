@@ -9,7 +9,7 @@
 </head>
 <body>
     <header class="sticky-top">
-        <nav class="navbar navbar-expand-md border-bottom border-black bg-body">
+        <nav class="navbar navbar-expand-md border-bottom border-black">
             <div class="container">
                 <a class="navbar-brand logo" href="index.html">Online Könyvtár</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nv"
@@ -37,52 +37,67 @@
         </div>
 
         <div class="row g-4 justify-content-center mx-auto" style="max-width: 1040px;">
-            <aside class="col-lg-4">
-                <div class="book-panel h-100 p-4 p-xl-5">
-                    <h2 class="h4 mb-4">Elérhetőségeink</h2>
-                    
-                    <p><strong>Cím</strong><br>1234 Példaváros, Könyv utca 1.</p>
-                    <p><strong>E-mail</strong><br>info@pelda.hu</p>
-                    <p><strong>Telefon</strong><br>+36 1 234 5678</p>
-                    <p class="mb-0"><strong>Nyitvatartás</strong><br>Hétfő–péntek, 9:00–17:00</p>
-                </div>
-            </aside>
-
             <section class="col-lg-7">
-                <form id="contactForm" class="card contact-card shadow-sm h-100 p-4 p-md-5">
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <label for="name" class="form-label">Név</label>
-                            <input type="text" class="form-control" id="name" name="name" autocomplete="name"
-                                placeholder="A neved" required>
+                <div class="card contact-card shadow-sm h-100 p-4 p-md-5">
+                    <form id="contactForm">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Név</label>
+                                <input type="text" class="form-control" id="name" name="name" autocomplete="name"
+                                    placeholder="A neved" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">E-mail-cím</label>
+                                <input type="email" class="form-control" id="email" name="email" autocomplete="email"
+                                    placeholder="xyz@gmail.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="topic" class="form-label">Téma</label>
+                                <select class="form-select" id="topic" name="topic" required>
+                                    <option value="">Válassz témát…</option>
+                                    <option value="1">Könyv lefoglalása</option>
+                                    <option value="2">Könyv ajánlása</option>
+                                    <option value="3">Könyv leadása</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Üzenet</label>
+                                <textarea class="form-control" id="message" name="message" rows="5"
+                                    placeholder="Ide írd az üzenetedet" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-book btn-lg w-100">Üzenet küldése</button>
+                            </div>
                         </div>
-                        <div class="col-md-6">
-                            <label for="email" class="form-label">E-mail-cím</label>
-                            <input type="email" class="form-control" id="email" name="email" autocomplete="email"
-                                placeholder="xyz@gmail.com" required>
+                        <div id="formStatus" class="alert alert-info mt-3 mb-0 d-none" role="status">
+                            Minden mező rendben. A küldés még nincs bekötve, így az üzenet nem ment el.
                         </div>
-                        <div class="col-12">
-                            <label for="topic" class="form-label">Téma</label>
-                            <select class="form-select" id="topic" name="topic" required>
-                                <option value="">Válassz témát…</option>
-                                <option value="1">Könyv lefoglalása</option>
-                                <option value="2">Könyv ajánlása</option>
-                                <option value="3">Könyv leadása</option>
-                            </select>
+                    </form>
+
+                    <form id="ratingForm" class="border-top mt-4 pt-4 text-center">
+                        <h2 class="h4 mb-3">Értékeld a könyvtárat!</h2>
+
+                        <div class="ertekeles mb-3">
+                            <input type="radio" id="csillag5" name="ertekeles" value="5" required>
+                            <label for="csillag5" title="5 csillag">★</label>
+
+                            <input type="radio" id="csillag4" name="ertekeles" value="4">
+                            <label for="csillag4" title="4 csillag">★</label>
+
+                            <input type="radio" id="csillag3" name="ertekeles" value="3">
+                            <label for="csillag3" title="3 csillag">★</label>
+
+                            <input type="radio" id="csillag2" name="ertekeles" value="2">
+                            <label for="csillag2" title="2 csillag">★</label>
+
+                            <input type="radio" id="csillag1" name="ertekeles" value="1">
+                            <label for="csillag1" title="1 csillag">★</label>
                         </div>
-                        <div class="col-12">
-                            <label for="message" class="form-label">Üzenet</label>
-                            <textarea class="form-control" id="message" name="message" rows="5"
-                                placeholder="Ide írd az üzenetedet" required></textarea>
-                        </div>
-                        <div class="col-12">
-                            <button type="submit" class="btn btn-book btn-lg w-100">Üzenet küldése</button>
-                        </div>
-                    </div>
-                    <div id="formStatus" class="alert alert-info mt-3 mb-0 d-none" role="status">
-                        Minden mező rendben. A küldés még nincs bekötve, így az üzenet nem ment el.
-                    </div>
-                </form>
+
+                        <button type="submit" class="btn btn-book">Értékelés elküldése</button>
+                        <div id="ratingStatus" class="alert alert-success mt-3 mb-0 d-none" role="status"></div>
+                    </form>
+                </div>
             </section>
         </div>
     </main>
@@ -90,7 +105,7 @@
     <footer class="border-top py-4 text-center text-body-secondary">
         <small>&copy; 2026 Online Könyvtár</small>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
 </body>
-
 </html>
