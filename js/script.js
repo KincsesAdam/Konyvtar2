@@ -127,8 +127,6 @@ async function searchBooks() {
     try {
         var type = document.querySelector("#searchType").value;
         var text = document.querySelector("#searchInput").value;
-        document.querySelector("#searchStatus").innerHTML = "Keresés folyamatban...";
-        document.querySelector("#results").innerHTML = "";
 
         var response = await fetch("https://openlibrary.org/search.json?" + type + "=" + encodeURIComponent(text) + "&limit=24&fields=key,title,author_name,first_publish_year,cover_i");
         if (!response.ok) {
@@ -145,7 +143,6 @@ async function searchBooks() {
                 count++;
             }
         }
-        document.querySelector("#searchStatus").innerHTML = count + " találat";
     } catch (error) {
         document.querySelector("#searchStatus").innerHTML = "";
         alert(error);
