@@ -1,5 +1,7 @@
 var writers = ["J. K. Rowling", "Stephen King", "Agatha Christie", "J.R.R. Tolkien", "George Orwell"];
 var allBooks = {};
+var modalElem = document.querySelector("#kedvencModal");
+var Konyvtarmodal = modalElem && new bootstrap.Modal(modalElem);
 
 if (performance.getEntriesByType("navigation")[0].type == "reload" && sessionStorage.getItem("session")) {
     deleteFavourites(sessionStorage.getItem("session"));
@@ -50,7 +52,7 @@ function createCard(book, button) {
 }
 
 function favButton(key) {
-    return `<button type="button" class="btn btn-info" onclick="save('${key}')">Kedvencekhez hozzáadás</button>`;
+    return `<button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#kedvencModal" onclick="save('${key}')">Kedvencekhez hozzáadás</button>`;
 }
 
 async function getBooks() {
@@ -93,8 +95,10 @@ async function save(key) {
                 "book": allBooks[key]
             })
         });
-        bootstrap.Modal.getOrCreateInstance("#kedvencModal").show();
-        
+        if (!response.ok) {
+            throw "Sikertelen mentés: " + response.status;
+        }
+        Konyvtarmodal.show();
     } catch (error) {
         alert(error);
     }
