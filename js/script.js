@@ -16,7 +16,7 @@ async function deleteFavourites(oldSession) {
 
         for (let i = 0; i < data.length; i++) {
             if (data[i].session == oldSession) {
-                var id = data[i]._id || data[i].id;
+                var id = data[i].id || data[i].id;
                 var result = await fetch("https://reeldev.hu/api/6b127f0677c5f292068005/kedvencKonyv/" + id, {
                     method: "DELETE"
                 });
@@ -151,9 +151,48 @@ async function searchBooks() {
     }
 }
 
-if (document.querySelector(".authors")) {
-    getBooks();
+
+function createAuthorCard(name, key) {
+    return `
+    <div class="col">
+        <div class="card h-100 shadow">
+            <img src="https://covers.openlibrary.org/a/olid/${key}-L.jpg?default=false" class="card-img-top" alt="${name}" title="${name}">
+            <div class="card-body text-center p-5 d-flex flex-column justify-content-center">
+                <h3 class="card-title fs-3 mb-4">${name}</h3>
+                <p class="text-center mb-0">
+                    <a href="https://openlibrary.org/authors/${key}" target="_blank" class="btn btn-success btn-lg">Szerző leírása</a>
+                </p>
+            </div>
+        </div>
+    </div>`;
 }
+
+async function getAuthors() {
+    try {
+        var cards = "";
+
+        for (let w = 0; w < writers.length; w++) {
+            var response = await fetch("https://openlibrary.org/search/authors.json?q=" + encodeURIComponent(writers[w]) + "&limit=1");
+            var data = await response.json();
+
+            if (data.docs.length > 0) {
+                cards += createAuthorCard(writers[w], data.docs[0].key);
+            }
+        }
+        document.querySelector(".authorCards").innerHTML = cards;
+    } catch (error) {
+        alert(error);
+    }
+}
+
+if (document.querySelector(".authorCards")) {
+    getAuthors();
+}
+
 if (document.querySelector(".favorites")) {
     getFavourites();
+}
+
+if (document.querySelector(".authors")) {
+    getBooks();
 }
