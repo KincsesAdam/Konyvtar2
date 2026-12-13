@@ -15,17 +15,20 @@ body {
     line-height: 1.5;
     display: flex;
     flex-direction: column;
+     background-color: #F1E8B8;
 }
 
-main { flex: 1; }
+header .navbar {
+    background-color: #F1E8B8;
+}
 
-h1, h2 { font-weight: 700; color: var(--fo-sotet); }
 
-
-
+h1, h2 {
+    font-weight: 700; 
+ }
 
 .card {
-    border-color: var(--keret);
+    border-color: #000;
     border-radius: 10px;
     overflow: hidden;
 }
@@ -33,7 +36,6 @@ h1, h2 { font-weight: 700; color: var(--fo-sotet); }
 .card-img-top {
     height: 320px;
     object-fit: contain;
-    background-color: #eceeed;
     padding: 12px;
 }
 
