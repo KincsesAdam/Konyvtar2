@@ -1,7 +1,6 @@
 var writers = ["J. K. Rowling", "Stephen King", "Agatha Christie", "J.R.R. Tolkien", "George Orwell"];
 var allBooks = {};
 
-
 if (performance.getEntriesByType("navigation")[0].type == "reload" && sessionStorage.getItem("session")) {
     deleteFavourites(sessionStorage.getItem("session"));
     sessionStorage.removeItem("session");
